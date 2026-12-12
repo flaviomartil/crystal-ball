@@ -17,6 +17,7 @@ from .engine import (
     generate_alerts,
     run_rolling_backtest,
 )
+from .importers import load_events
 from .mcp_server import serve_stdio
 from .models import TaskEvent
 from .policy import PolicyViolation, build_action_intent, resolve_safe_path
@@ -62,30 +63,6 @@ def _load_events_or_demo(db_path: Path, demo: bool = False) -> tuple[list[TaskEv
     return build_demo_sprint_fixture()
 
 
-def _parse_events_file(input_path: Path) -> list[TaskEvent]:
-    raw = json.loads(input_path.read_text(encoding="utf-8"))
-    if not isinstance(raw, list):
-        raise ValueError("Input JSON must be a list of task event objects.")
-    events: list[TaskEvent] = []
-    for item in raw:
-        events.append(
-            TaskEvent(
-                task_id=str(item["task_id"]),
-                title=str(item.get("title", item["task_id"])),
-                stage=str(item.get("stage", "in_progress")),
-                status=str(item["status"]),
-                recorded_at=str(item["recorded_at"]),
-                effective_at=str(item.get("effective_at", item["recorded_at"])),
-                depends_on=tuple(item.get("depends_on", [])),
-                assignee=item.get("assignee"),
-                priority=item.get("priority"),
-                estimate_hours=item.get("estimate_hours"),
-                metadata=dict(item.get("metadata", {})),
-            )
-        )
-    return events
-
-
 def build_parser() -> argparse.ArgumentParser:
     """Construct the Crystal Ball CLI argument parser."""
     common = argparse.ArgumentParser(add_help=False)
@@ -122,8 +99,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_inspect.add_argument("--origin", default=None, help="Forecast origin ISO-8601 UTC timestamp")
     p_inspect.add_argument("--demo", action="store_true", help="Use built-in sprint demo fixture")
 
-    p_import = sub.add_parser("import", parents=[common], help="Import task events JSON into SQLite WAL store")
-    p_import.add_argument("input", help="Path to JSON task events array")
+    p_import = sub.add_parser("import", parents=[common], help="Import task events from JSON or GitHub/Linear CSV")
+    p_import.add_argument("input", help="Path to JSON task events array or GitHub/Linear CSV export")
+    p_import.add_argument(
+        "--source",
+        choices=["auto", "github", "linear", "json"],
+        default="auto",
+        help="Input adapter (default: auto-detect from file type and headers)",
+    )
 
     p_fc = sub.add_parser("forecast", parents=[common], help="Seal forecast receipt & predict storm windows")
     p_fc.add_argument("--origin", default=None, help="Forecast origin ISO-8601 UTC timestamp")
@@ -230,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.command == "import":
             in_path = resolve_safe_path(workspace, args.input)
-            events = _parse_events_file(in_path)
+            events = load_events(in_path, source=args.source)
             if args.dry_run:
                 out = json.dumps({"dry_run": True, "parsed_events": len(events), "target_db": str(db_path)}, indent=2)
                 _write_or_print(out, args.output, workspace, True, args.quiet)

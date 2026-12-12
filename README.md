@@ -111,7 +111,7 @@ Subcommands:
 - `doctor`: inspect Python runtime, SQLite WAL path, and policy status.
 - `demo`: run the full sprint trace with right-censored stuck tasks and future leak guards.
 - `inspect`: display the strict as-of feature snapshot at `--origin`.
-- `import <events.json>`: load timestamped task events into SQLite WAL storage.
+- `import <events.json|csv>`: load timestamped task events from native JSON or GitHub Projects v2 / Linear CSV exports into SQLite WAL storage.
 - `forecast`: compute fan bands, detect storm windows, and optionally `--seal` the receipt.
 - `calibrate` / `backtest`: run rolling-origin evaluation and check fallback triggers.
 - `alerts`: list storm windows, stuck tasks, deadline risks, and calibration warnings.
