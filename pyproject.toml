@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crystal-ball"
+version = "0.1.0"
+description = "Forecast the problem before it becomes today's problem. Neurosymbolic as-of sprint & DAG forecaster with Kaplan-Meier survival, sealed receipts, and rolling calibration."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Himanshu Tripathi"}]
+requires-python = ">=3.11"
+keywords = ["neurosymbolic-ai", "forecasting", "survival-analysis", "calibration", "mcp", "agent-skills"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+crystal = "crystal_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["crystal_cli"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

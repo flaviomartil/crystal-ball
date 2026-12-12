@@ -1,0 +1,23 @@
+{
+  "name": "crystal-ball",
+  "version": "0.1.0",
+  "description": "Forecast the problem before it becomes today's problem. Strict as-of feature builder, Kaplan-Meier survival, DAG propagation, sealed receipts, and rolling-origin calibration.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/himanshu5trpth/crystal-ball",
+  "skills": [
+    "skills/crystal",
+    "skills/crystal-ball"
+  ],
+  "mcpServers": {
+    "crystal-ball": {
+      "command": "python",
+      "args": ["-m", "crystal_cli", "mcp"],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

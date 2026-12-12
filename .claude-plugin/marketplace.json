@@ -1,0 +1,19 @@
+{
+  "name": "crystal-ball-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "metadata": {
+    "description": "Crystal Ball plugin marketplace entry for Claude Code."
+  },
+  "plugins": [
+    {
+      "name": "crystal-ball",
+      "source": "./",
+      "description": "Neurosymbolic as-of sprint & DAG forecaster with Kaplan-Meier survival and rolling-origin calibration.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": ["forecasting", "survival-analysis", "calibration", "neurosymbolic-ai"]
+    }
+  ]
+}

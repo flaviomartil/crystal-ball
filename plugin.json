@@ -1,0 +1,35 @@
+{
+  "name": "crystal-ball",
+  "version": "0.1.0",
+  "description": "Forecast the problem before it becomes today's problem. Neurosymbolic as-of sprint & DAG forecaster with Kaplan-Meier survival, sealed receipts, and rolling calibration.",
+  "author": {
+    "name": "Himanshu Tripathi",
+    "url": "https://github.com/himanshu5trpth"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/himanshu5trpth/crystal-ball",
+  "repository": "https://github.com/himanshu5trpth/crystal-ball",
+  "keywords": [
+    "neurosymbolic-ai",
+    "forecasting",
+    "survival-analysis",
+    "calibration",
+    "mcp",
+    "json-ld"
+  ],
+  "commands": [
+    {
+      "name": "crystal",
+      "description": "Run Crystal Ball as-of forecasting, survival analysis, and calibration checks."
+    }
+  ],
+  "mcpServers": {
+    "crystal-ball": {
+      "command": "python",
+      "args": ["-m", "crystal_cli", "mcp"],
+      "env": {
+        "PYTHONPATH": "src"
+      }
+    }
+  }
+}

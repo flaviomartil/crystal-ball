@@ -1,0 +1,65 @@
+$ crystal --no-color doctor
+Crystal Ball Doctor v0.1.0
+  Status     : healthy
+  Python     : 3.11.18 (stdlib-only)
+  Workspace  : C:\Users\himan\PycharmProjects\Here I make my Skills\crystal-ball\crystal-ball
+  Store Path : C:\Users\himan\PycharmProjects\Here I make my Skills\crystal-ball\crystal-ball\.crystal_ball\crystal.db (exists=False)
+  Note       : No crystal ball can fix a missing deadline, but this one refuses to leak future timestamps.
+
+$ crystal --no-color demo
+CRYSTAL BALL // AS-OF FORECAST & CALIBRATION AUTOPSY
+================================================================
+Origin: 2026-03-05T09:00:00Z | Completed: 10 | Active: 8 (5 right-censored) | Leaks Blocked: 2
+
+1. Sealed Forecast Receipt
+  Receipt ID   : rcpt-00abc70b305c
+  Digest       : 00abc70b305c21788a1e169b...
+  Model Mode   : kaplan_meier_dag
+  Project ETA  : p10=64.21h | p50=86.78h | p80=109.61h | p90=123.87h
+  On-Time Prob : 19.2% (deadline=72.0h)
+
+2. Task Fan Bands (hours from origin)
+  Task      Stage           Age    p10    p50    p80    p90  OnTime
+  --------------------------------------------------------------
+  TASK-11   in_review     54.0h   3.1h  13.8h  33.9h  34.1h   100%
+  TASK-12   in_progress   42.0h   1.8h  12.3h  29.2h  39.3h   100%
+  TASK-13   in_review     18.0h   3.3h  13.7h  27.1h  39.1h    99%
+  TASK-14   in_review     12.0h   2.7h  14.9h  26.3h  36.4h    99%
+  TASK-15   in_progress   16.0h   7.0h  23.1h  37.1h  48.6h    99%
+  TASK-16   in_review      0.0h  27.5h  50.5h  69.3h  81.6h    84%
+  TASK-17   in_review      0.0h  30.3h  52.9h  75.7h  93.3h    76%
+  TASK-18   in_progress    0.0h  64.2h  86.8h 109.6h 123.9h    19%
+
+3. Resource Storm Windows
+  [STORM] in_review contention +0h..+12h: E[conc]=2.4, p90=3.0 vs cap=2
+  [STORM] in_review contention +12h..+24h: E[conc]=1.8, p90=3.0 vs cap=2
+
+4. Rolling-Origin Backtest Autopsy
+  Origins=4 | Samples=14 | MAE=7.73h (baseline=7.29h)
+  Coverage: 80%=71.4%, 90%=85.7% | Brier=0.0716
+  Pinball Loss: p10=0.9, p50=3.864, p80=5.572, p90=5.257
+  Baseline Fallback: OK (calibrated)
+
+5. Active Alerts
+  [WARN] RESOURCE_STORM_WINDOW (in_review): in_review contention +0h..+12h: E[conc]=2.4, p90=3.0 vs cap=2
+         -> Shift reviewer capacity to in_review during +0h..+12h.
+  [WARN] RESOURCE_STORM_WINDOW (in_review): in_review contention +12h..+24h: E[conc]=1.8, p90=3.0 vs cap=2
+         -> Shift reviewer capacity to in_review during +12h..+24h.
+  [CRITICAL] DEADLINE_SLIP_RISK (project): On-time probability is 19% vs 72h deadline (p80=109.6h, p90=123.9h).
+         -> Descope non-critical leaf tasks or unblock critical-path dependencies.
+  [WARN] RIGHT_CENSORED_STUCK_TASK (TASK-11): TASK-11 (DAG cycle guard) has been active for 54.0h in in_review.
+         -> Pair-review or split task before it cascades down the DAG.
+  [WARN] RIGHT_CENSORED_STUCK_TASK (TASK-12): TASK-12 (Retry backoff state) has been active for 42.0h in in_progress.
+         -> Pair-review or split task before it cascades down the DAG.
+  [INFO] MISSING_ESTIMATE_EXPLICIT (TASK-12): TASK-12 has no human estimate; survival prior used instead.
+         -> Add estimate_hours if domain-specific sizing is known.
+
+$ crystal --no-color calibrate --demo
+CRYSTAL BALL // AS-OF FORECAST & CALIBRATION AUTOPSY
+================================================================
+
+4. Rolling-Origin Backtest Autopsy
+  Origins=4 | Samples=14 | MAE=7.73h (baseline=7.29h)
+  Coverage: 80%=71.4%, 90%=85.7% | Brier=0.0716
+  Pinball Loss: p10=0.9, p50=3.864, p80=5.572, p90=5.257
+  Baseline Fallback: OK (calibrated)

@@ -1,0 +1,18 @@
+{
+  "name": "crystal-ball-antigravity",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "crystal-ball",
+      "source": "./",
+      "description": "Forecast the problem before it becomes today's problem. As-of feature builder, Kaplan-Meier survival, DAG storm forecasting, and rolling calibration.",
+      "version": "0.1.0",
+      "skills": [
+        "skills/crystal",
+        "skills/crystal-ball"
+      ]
+    }
+  ]
+}
